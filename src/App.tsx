@@ -1,7 +1,7 @@
 import { GitHubBanner, Refine } from "@refinedev/core";
 import { DevtoolsPanel, DevtoolsProvider } from "@refinedev/devtools";
 import { RefineKbar, RefineKbarProvider } from "@refinedev/kbar";
-
+//import {card} from "./cards"
 import {
   ErrorComponent,
   ThemedLayout,
@@ -35,37 +35,34 @@ import {
 
 function App() {
   return (
-    <BrowserRouter>
-      <GitHubBanner />
-      <RefineKbarProvider>
-        <ColorModeContextProvider>
-          <AntdApp>
-            <DevtoolsProvider>
-              <Refine
+    <BrowserRouter> //permite a navegação entre páginas sem recarregar. Precisa envolver toda a aplicação.
+      <RefineKbarProvider> //adiciona barra de comandos tipo spotlight. crtl + k
+        <ColorModeContextProvider> // perite que qualquer componente filho acesse e mude o tema. Definido em contexts/color-mode.tsx
+          <AntdApp> //componente wrapper do antd desing. Necessario para temas e outros recursos do ant.
+            <DevtoolsProvider>// fornece ferramentas de desenvolvimento do refine. So aparece em desenvolvimento.(nao em produção)
+              <Refine //componente principal do refine. Envolve toda a aplicação(data provider, rotas,recuros).
                 dataProvider={dataProvider("https://api.fake-rest.refine.dev")}
                 notificationProvider={useNotificationProvider}
                 routerProvider={routerProvider}
                 resources={[
-                  {
-                    name: "blog_posts",
-                    list: "/blog-posts",
-                    create: "/blog-posts/create",
-                    edit: "/blog-posts/edit/:id",
-                    show: "/blog-posts/show/:id",
-                    meta: {
-                      canDelete: true,
-                    },
-                  },
-                  {
-                    name: "categories",
+                  { name: "categories",
                     list: "/categories",
                     create: "/categories/create",
                     edit: "/categories/edit/:id",
-                    show: "/categories/show/:id",
                     meta: {
                       canDelete: true,
-                    },
+                    }
                   },
+                  {
+                    name: "flashcards",
+                    list: "/flashcards",
+                    create: "/flashcards/create",
+                    edit: "/flashcards/edit/:id",
+                    show: "/flashcards/show/:id",
+                    meta: {
+                      canDelete: true,
+                    }
+                  }
                 ]}
                 options={{
                   syncWithLocation: true,
@@ -75,6 +72,7 @@ function App() {
               >
                 <Routes>
                   <Route
+
                     element={
                       <ThemedLayout
                         Header={() => <Header sticky />}
@@ -84,6 +82,15 @@ function App() {
                       </ThemedLayout>
                     }
                   >
+                    <Route
+                      index
+                      element={
+                        <>
+                        </>
+                      }>
+
+
+                    </Route>
                     <Route
                       index
                       element={<NavigateToResource resource="blog_posts" />}

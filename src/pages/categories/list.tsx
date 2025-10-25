@@ -3,8 +3,7 @@ import {
   EditButton,
   List,
   ShowButton,
-  useTable,
-} from "@refinedev/antd";
+  useTable,} from "@refinedev/antd";
 import type { BaseRecord } from "@refinedev/core";
 import { Space, Table } from "antd";
 
